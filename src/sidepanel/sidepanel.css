@@ -9,14 +9,14 @@
   --line: #b8bfc9;
   --node-bg: #ffffff;
   --node-border: #c9ced6;
-  --current: #2f81f7;          /* Current position ring */
-  --current-glow: rgba(47, 129, 247, 0.25);
-  --spawn: #a371f7;            /* Child tab branch ring */
+  --current: #2f81f7; /* Current position ring */
+  --current-glow: rgba( 47, 129, 247, 0.25 );
+  --spawn: #a371f7; /* Child tab branch ring */
   --tooltip-bg: #1f2328;
   --tooltip-fg: #fafafa;
 }
 
-@media (prefers-color-scheme: dark) {
+@media ( prefers-color-scheme: dark ) {
   :root {
     --bg: #16191d;
     --fg: #e6e8eb;
@@ -25,18 +25,22 @@
     --node-bg: #21262d;
     --node-border: #3a414b;
     --current: #4c9aff;
-    --current-glow: rgba(76, 154, 255, 0.3);
+    --current-glow: rgba( 76, 154, 255, 0.3 );
     --spawn: #b78bfa;
     --tooltip-bg: #e6e8eb;
     --tooltip-fg: #16191d;
   }
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var( --bg );
+  color: var( --fg );
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 13px;
 }
@@ -49,14 +53,17 @@ body {
   align-items: baseline;
   gap: 8px;
   padding: 10px 12px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: var( --bg );
+  border-bottom: 1px solid var( --line );
   z-index: 2;
 }
-.panel-title { font-weight: 600; font-size: 13px; }
+.panel-title {
+  font-weight: 600;
+  font-size: 13px;
+}
 .tab-label {
   font-size: 11px;
-  color: var(--fg-muted);
+  color: var( --fg-muted );
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -66,18 +73,18 @@ body {
 /* ---- Tree Canvas ---- */
 .tree-container {
   padding: 8px 0 24px;
-  overflow-x: auto;   /* Horizontally scroll wide trees. */
+  overflow-x: auto; /* Horizontally scroll wide trees. */
 }
 
 .tree-canvas {
   position: relative;
-  margin: 0 auto;     /* Center when narrower than the panel. */
+  margin: 0 auto; /* Center when narrower than the panel. */
 }
 
 .empty-state {
   padding: 32px 16px;
   text-align: center;
-  color: var(--fg-muted);
+  color: var( --fg-muted );
   line-height: 1.7;
 }
 
@@ -88,16 +95,20 @@ svg.edges {
   pointer-events: none;
 }
 .edge {
-  stroke: var(--line);
+  stroke: var( --line );
   stroke-width: 2;
   stroke-linecap: round;
 }
 .edge-spawn {
-  stroke: var(--spawn);
+  stroke: var( --spawn );
   stroke-dasharray: 4 4;
 }
-.edge-fade-down { opacity: 0.55; }
-.edge-fade-up   { opacity: 0.55; }
+.edge-fade-down {
+  opacity: 0.55;
+}
+.edge-fade-up {
+  opacity: 0.55;
+}
 
 /* ---- Nodes ---- */
 .node {
@@ -108,14 +119,21 @@ svg.edges {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--node-bg);
-  border: 2px solid var(--node-border);
+  background: var( --node-bg );
+  border: 2px solid var( --node-border );
   cursor: pointer;
-  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.1s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
-.node:hover { transform: scale(1.12); border-color: var(--fg-muted); z-index: 1; }
+.node:hover {
+  transform: scale( 1.12 );
+  border-color: var( --fg-muted );
+  z-index: 1;
+}
 .node:focus-visible {
-  outline: 2px solid var(--current);
+  outline: 2px solid var( --current );
   outline-offset: 2px;
 }
 .node img {
@@ -127,18 +145,21 @@ svg.edges {
 
 /* Current position */
 .node.current {
-  border-color: var(--current);
-  box-shadow: 0 0 0 4px var(--current-glow);
+  border-color: var( --current );
+  box-shadow: 0 0 0 4px var( --current-glow );
 }
 
 /* Child tab branch node in the parent tree. */
-.node.spawned { border-color: var(--spawn); border-style: dashed; }
+.node.spawned {
+  border-color: var( --spawn );
+  border-style: dashed;
+}
 
 /* Label for roots inherited from a parent tab. */
 .inherit-label {
   position: absolute;
   font-size: 10px;
-  color: var(--spawn);
+  color: var( --spawn );
   background: none;
   border: none;
   cursor: pointer;
@@ -146,21 +167,23 @@ svg.edges {
   white-space: nowrap;
   padding: 2px 4px;
 }
-.inherit-label:hover { text-decoration: underline; }
+.inherit-label:hover {
+  text-decoration: underline;
+}
 
 /* ---- Tooltip ---- */
 .tooltip {
   position: fixed;
   max-width: 260px;
   padding: 6px 9px;
-  background: var(--tooltip-bg);
-  color: var(--tooltip-fg);
+  background: var( --tooltip-bg );
+  color: var( --tooltip-fg );
   border-radius: 6px;
   font-size: 12px;
   line-height: 1.4;
   pointer-events: none;
   z-index: 10;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba( 0, 0, 0, 0.25 );
 }
 .tooltip-title {
   font-weight: 600;
@@ -185,10 +208,10 @@ svg.edges {
   position: fixed;
   min-width: 176px;
   padding: 4px;
-  background: var(--node-bg);
-  border: 1px solid var(--line);
+  background: var( --node-bg );
+  border: 1px solid var( --line );
   border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.22 );
   z-index: 20;
 }
 .context-menu button {
@@ -197,25 +220,29 @@ svg.edges {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--fg);
+  color: var( --fg );
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 .context-menu button:hover,
 .context-menu button:focus-visible {
-  background: color-mix(in srgb, var(--current) 12%, transparent);
+  background: color-mix( in srgb, var( --current ) 12%, transparent );
   outline: none;
 }
 .context-menu button:disabled {
-  color: var(--fg-muted);
+  color: var( --fg-muted );
   cursor: default;
 }
 .context-menu button:disabled:hover {
   background: transparent;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .node { transition: none; }
-  .node:hover { transform: none; }
+@media ( prefers-reduced-motion: reduce ) {
+  .node {
+    transition: none;
+  }
+  .node:hover {
+    transform: none;
+  }
 }
