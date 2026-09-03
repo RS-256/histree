@@ -8,7 +8,8 @@
     "webNavigation",
     "storage",
     "sidePanel",
-    "favicon"
+    "favicon",
+    "clipboardWrite"
   ],
   "background": {
     "service_worker": "src/background.js"

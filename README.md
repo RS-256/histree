@@ -32,6 +32,9 @@ Click the toolbar icon to open the side panel.
   - Parent tab side: Shows the child tab's first page as a purple dashed-ring node with a dotted line fading downward.
     Clicking it focuses that child tab.
   - Child tab side: Shows a dotted "From parent tab" annotation at the beginning of the tree. Clicking it moves to the parent tab.
+- **Right-click menu**: Copy the tree to the clipboard as a transparent PNG, or save it as PNG/SVG.
+  Right-clicking a node adds "copy just this subtree" and the existing subtree deletion.
+  Exports use the current light/dark colors and have no background.
 - **New tab page**: Records `chrome://newtab` as a node.
 - **Storage scope**: Kept within the browser session via `chrome.storage.session`. Closing a tab discards its tree.
 

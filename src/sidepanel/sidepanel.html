@@ -25,10 +25,25 @@
   </div>
 
   <div class="context-menu" id="contextMenu" role="menu" hidden>
-    <button type="button" id="deleteSubtreeButton" role="menuitem">
+    <button type="button" id="copyImageButton" role="menuitem">
+      Copy tree as image
+    </button>
+    <button type="button" id="savePngButton" role="menuitem">
+      Save tree as PNG
+    </button>
+    <button type="button" id="saveSvgButton" role="menuitem">
+      Save tree as SVG
+    </button>
+    <div class="context-menu-separator" data-node-only></div>
+    <button type="button" id="copySubtreeImageButton" role="menuitem" data-node-only>
+      Copy this subtree as image
+    </button>
+    <button type="button" id="deleteSubtreeButton" role="menuitem" data-node-only>
       Delete everything below this node
     </button>
   </div>
+
+  <div class="toast" id="toast" hidden></div>
 
   <script src="sidepanel.js"></script>
 </body>
